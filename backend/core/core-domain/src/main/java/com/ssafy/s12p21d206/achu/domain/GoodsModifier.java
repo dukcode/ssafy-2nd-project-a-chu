@@ -10,7 +10,7 @@ public class GoodsModifier {
     this.goodsRepository = goodsRepository;
   }
 
-  public GoodsDetail modifyGoods(Long id, ModifyGoods modifyGoods) {
+  public GoodsDetail modify(Long id, ModifyGoods modifyGoods) {
     return goodsRepository.modifyGoods(id, modifyGoods);
   }
 }
