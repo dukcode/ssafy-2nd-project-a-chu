@@ -4,10 +4,10 @@ import java.util.List;
 import java.util.Optional;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
 
 public interface MemoryJpaRepository extends JpaRepository<MemoryEntity, Long> {
-
-  List<MemoryEntity> findAllByUserIdAndEntityStatus(Long userId, EntityStatus entityStatus);
 
   Optional<MemoryEntity> findByIdAndEntityStatus(Long memoryId, EntityStatus entityStatus);
 
@@ -15,4 +15,10 @@ public interface MemoryJpaRepository extends JpaRepository<MemoryEntity, Long> {
       Long babyId, Pageable pageable, EntityStatus entityStatus);
 
   boolean existsByIdAndEntityStatus(Long memoryId, EntityStatus entityStatus);
+
+  @Modifying
+  @Query(
+      "update MemoryEntity m set m.entityStatus = :status where m.babyId in :babyIds and m.entityStatus = :currentStatus")
+  int bulkUpdateEntityStatusByUserId(
+      List<Long> babyIds, EntityStatus currentStatus, EntityStatus status);
 }

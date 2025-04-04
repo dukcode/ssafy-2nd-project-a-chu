@@ -14,9 +14,12 @@ import org.springframework.stereotype.Repository;
 @Repository
 public class MemoryCoreRepository implements MemoryRepository {
   private final MemoryJpaRepository memoryJpaRepository;
+  private final BabyJpaRepository babyJpaRepository;
 
-  public MemoryCoreRepository(MemoryJpaRepository memoryJpaRepository) {
+  public MemoryCoreRepository(
+      MemoryJpaRepository memoryJpaRepository, BabyJpaRepository babyJpaRepository) {
     this.memoryJpaRepository = memoryJpaRepository;
+    this.babyJpaRepository = babyJpaRepository;
   }
 
   @Override
@@ -90,11 +93,11 @@ public class MemoryCoreRepository implements MemoryRepository {
   @Override
   public void deleteByUser(User user) {
 
-    List<MemoryEntity> memoryEntities =
-        memoryJpaRepository.findAllByUserIdAndEntityStatus(user.id(), EntityStatus.ACTIVE);
+    List<Long> babyIds = babyJpaRepository.findAllByUserId(user.id()).stream()
+        .map(BabyEntity::getId)
+        .toList();
 
-    for (MemoryEntity memoryEntity : memoryEntities) {
-      memoryEntity.delete();
-    }
+    memoryJpaRepository.bulkUpdateEntityStatusByUserId(
+        babyIds, EntityStatus.ACTIVE, EntityStatus.DELETED);
   }
 }

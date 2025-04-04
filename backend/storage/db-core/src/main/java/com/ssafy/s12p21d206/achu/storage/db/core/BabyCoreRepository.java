@@ -120,13 +120,10 @@ public class BabyCoreRepository implements BabyRepository {
     return babyEntity.toBaby();
   }
 
+  @Transactional
   @Override
   public void deleteByUser(User user) {
-    List<BabyEntity> babyEntities =
-        babyJpaRepository.findAllByUserIdAndEntityStatus(user.id(), EntityStatus.ACTIVE);
-
-    for (BabyEntity babyEntity : babyEntities) {
-      babyEntity.delete();
-    }
+    babyJpaRepository.bulkUpdateEntityStatusByUserId(
+        user.id(), EntityStatus.ACTIVE, EntityStatus.DELETED);
   }
 }

@@ -5,6 +5,8 @@ import java.util.List;
 import java.util.Optional;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
 
 public interface GoodsJpaRepository extends JpaRepository<GoodsEntity, Long> {
   List<GoodsEntity> findByTradeStatusAndEntityStatus(
@@ -36,5 +38,8 @@ public interface GoodsJpaRepository extends JpaRepository<GoodsEntity, Long> {
   List<GoodsEntity> findByUserIdAndEntityStatus(
       Long userId, EntityStatus entityStatus, Pageable pageable);
 
-  List<GoodsEntity> findAllByUserIdAndEntityStatus(Long id, EntityStatus entityStatus);
+  @Modifying
+  @Query(
+      "update GoodsEntity g set g.entityStatus = :status where g.userId = :userId and g.entityStatus = :currentStatus")
+  int bulkUpdateEntityStatusByUserId(Long userId, EntityStatus currentStatus, EntityStatus status);
 }

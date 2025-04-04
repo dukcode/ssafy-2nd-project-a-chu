@@ -187,12 +187,7 @@ public class GoodsCoreRepository implements GoodsRepository {
   @Transactional
   @Override
   public void deleteByUser(User user) {
-
-    List<GoodsEntity> goodsEntities =
-        goodsJpaRepository.findAllByUserIdAndEntityStatus(user.id(), EntityStatus.ACTIVE);
-
-    for (GoodsEntity goodsEntity : goodsEntities) {
-      goodsEntity.delete();
-    }
+    goodsJpaRepository.bulkUpdateEntityStatusByUserId(
+        user.id(), EntityStatus.ACTIVE, EntityStatus.DELETED);
   }
 }

@@ -18,8 +18,6 @@ public class UserService {
   }
 
   public void delete(User user) {
-    userDeleter.deleteBabyByUser(user);
-    userDeleter.deleteMemoryByUser(user);
-    userDeleter.deleteGoodsByUser(user);
+    userDeleter.deleteAllOfUser(user);
   }
 }

@@ -1,6 +1,7 @@
 package com.ssafy.s12p21d206.achu.domain;
 
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 @Component
 public class UserDeleter {
@@ -18,15 +19,10 @@ public class UserDeleter {
     this.goodsRepository = goodsRepository;
   }
 
-  public void deleteBabyByUser(User user) {
-    babyRepository.deleteByUser(user);
-  }
-
-  public void deleteMemoryByUser(User user) {
+  @Transactional
+  public void deleteAllOfUser(User user) {
     memoryRepository.deleteByUser(user);
-  }
-
-  public void deleteGoodsByUser(User user) {
+    babyRepository.deleteByUser(user);
     goodsRepository.deleteByUser(user);
   }
 }

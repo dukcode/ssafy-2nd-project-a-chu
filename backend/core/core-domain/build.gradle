@@ -1,5 +1,6 @@
 dependencies {
     implementation 'org.springframework:spring-context'
+    implementation 'org.springframework:spring-tx'
 
     implementation 'net.coobird:thumbnailator:0.4.20'
     implementation 'org.apache.tika:tika-core:3.1.0'
