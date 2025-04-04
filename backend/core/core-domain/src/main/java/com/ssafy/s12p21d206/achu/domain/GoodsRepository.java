@@ -34,4 +34,6 @@ public interface GoodsRepository {
   List<Goods> findByUserId(User user, Long offset, Long limit, SortType sort);
 
   Goods findById(Long id);
+
+  void deleteByUser(User user);
 }

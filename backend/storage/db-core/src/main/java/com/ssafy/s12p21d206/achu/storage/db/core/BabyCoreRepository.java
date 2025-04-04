@@ -119,4 +119,11 @@ public class BabyCoreRepository implements BabyRepository {
     babyJpaRepository.save(babyEntity);
     return babyEntity.toBaby();
   }
+
+  @Transactional
+  @Override
+  public void deleteByUser(User user) {
+    babyJpaRepository.bulkUpdateEntityStatusByUserId(
+        user.id(), EntityStatus.ACTIVE, EntityStatus.DELETED);
+  }
 }
