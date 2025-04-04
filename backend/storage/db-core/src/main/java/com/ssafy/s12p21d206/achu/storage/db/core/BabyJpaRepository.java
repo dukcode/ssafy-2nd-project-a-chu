@@ -14,4 +14,6 @@ public interface BabyJpaRepository extends JpaRepository<BabyEntity, Long> {
   boolean existsByIdAndUserIdAndEntityStatus(Long id, Long userId, EntityStatus entityStatus);
 
   int countByUserIdAndEntityStatus(Long id, EntityStatus entityStatus);
+
+  List<BabyEntity> findAllByUserIdAndEntityStatus(Long id, EntityStatus entityStatus);
 }

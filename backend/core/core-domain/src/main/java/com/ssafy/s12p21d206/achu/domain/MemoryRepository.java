@@ -17,4 +17,6 @@ public interface MemoryRepository {
   boolean existsById(Long memoryId);
 
   Memory modifyImages(Long memoryId, ImageUrlsWithThumbnail imageUrlsWithThumbnail);
+
+  void deleteByUser(User user);
 }

@@ -27,4 +27,6 @@ public interface BabyRepository {
   int countByUserId(Long id);
 
   Baby modifyImageUrl(Long id, String imageUrl);
+
+  void deleteByUser(User user);
 }

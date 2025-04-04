@@ -6,6 +6,9 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface MemoryJpaRepository extends JpaRepository<MemoryEntity, Long> {
+
+  List<MemoryEntity> findAllByUserIdAndEntityStatus(Long userId, EntityStatus entityStatus);
+
   Optional<MemoryEntity> findByIdAndEntityStatus(Long memoryId, EntityStatus entityStatus);
 
   List<MemoryEntity> findByBabyIdAndEntityStatus(

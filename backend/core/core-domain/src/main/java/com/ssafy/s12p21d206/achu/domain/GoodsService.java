@@ -12,18 +12,21 @@ public class GoodsService {
   private final GoodsModifier goodsModifier;
   private final GoodsDeleter goodsDeleter;
   private final GoodsSearch goodsSearch;
+  private final GoodsValidator goodsValidator;
 
   public GoodsService(
       GoodsReader goodsReader,
       GoodsAppender goodsAppender,
       GoodsModifier goodsModifier,
       GoodsDeleter goodsDeleter,
-      GoodsSearch goodsSearch) {
+      GoodsSearch goodsSearch,
+      GoodsValidator goodsValidator) {
     this.goodsReader = goodsReader;
     this.goodsAppender = goodsAppender;
     this.goodsModifier = goodsModifier;
     this.goodsDeleter = goodsDeleter;
     this.goodsSearch = goodsSearch;
+    this.goodsValidator = goodsValidator;
   }
 
   public GoodsDetail append(
@@ -49,6 +52,7 @@ public class GoodsService {
   }
 
   public GoodsDetail findGoodsDetail(Long goodsId) {
+    goodsValidator.validateExists(goodsId);
     return goodsReader.readGoodsDetail(goodsId);
   }
 

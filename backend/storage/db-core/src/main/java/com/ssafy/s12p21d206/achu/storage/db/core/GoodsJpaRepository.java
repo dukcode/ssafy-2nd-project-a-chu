@@ -35,4 +35,6 @@ public interface GoodsJpaRepository extends JpaRepository<GoodsEntity, Long> {
 
   List<GoodsEntity> findByUserIdAndEntityStatus(
       Long userId, EntityStatus entityStatus, Pageable pageable);
+
+  List<GoodsEntity> findAllByUserIdAndEntityStatus(Long id, EntityStatus entityStatus);
 }

@@ -1,14 +1,11 @@
 package com.ssafy.s12p21d206.achu.storage.db.core;
 
-import com.ssafy.s12p21d206.achu.domain.ImageUrlsWithThumbnail;
-import com.ssafy.s12p21d206.achu.domain.Memory;
-import com.ssafy.s12p21d206.achu.domain.MemoryRepository;
-import com.ssafy.s12p21d206.achu.domain.ModifyMemory;
-import com.ssafy.s12p21d206.achu.domain.NewMemory;
+import com.ssafy.s12p21d206.achu.domain.*;
 import com.ssafy.s12p21d206.achu.domain.error.CoreErrorType;
 import com.ssafy.s12p21d206.achu.domain.error.CoreException;
 import com.ssafy.s12p21d206.achu.domain.support.SortType;
 import com.ssafy.s12p21d206.achu.storage.db.core.support.SortUtils;
+import jakarta.transaction.Transactional;
 import java.util.List;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -87,5 +84,17 @@ public class MemoryCoreRepository implements MemoryRepository {
 
     memoryJpaRepository.save(memory);
     return memory.toMemory();
+  }
+
+  @Transactional
+  @Override
+  public void deleteByUser(User user) {
+
+    List<MemoryEntity> memoryEntities =
+        memoryJpaRepository.findAllByUserIdAndEntityStatus(user.id(), EntityStatus.ACTIVE);
+
+    for (MemoryEntity memoryEntity : memoryEntities) {
+      memoryEntity.delete();
+    }
   }
 }

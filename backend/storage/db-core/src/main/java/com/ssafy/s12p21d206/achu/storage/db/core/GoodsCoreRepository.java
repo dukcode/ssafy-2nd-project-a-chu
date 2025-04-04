@@ -183,4 +183,16 @@ public class GoodsCoreRepository implements GoodsRepository {
         .orElseThrow(() -> new CoreException(CoreErrorType.DATA_NOT_FOUND));
     return goods.toGoods();
   }
+
+  @Transactional
+  @Override
+  public void deleteByUser(User user) {
+
+    List<GoodsEntity> goodsEntities =
+        goodsJpaRepository.findAllByUserIdAndEntityStatus(user.id(), EntityStatus.ACTIVE);
+
+    for (GoodsEntity goodsEntity : goodsEntities) {
+      goodsEntity.delete();
+    }
+  }
 }
